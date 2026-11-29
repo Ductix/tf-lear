@@ -3,6 +3,7 @@ resource github_repository sandbox {
     visibility  = "public"
     name        = var.repository_name
     description = "Terraform learning repository"
+    delete_branch_on_merge = true
 }
 
 moved {
