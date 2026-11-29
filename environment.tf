@@ -2,7 +2,7 @@ resource "github_repository_environment" "release" {
   provider            = gh
   environment         = "release"
   repository          = github_repository.sandbox.name
-  prevent_self_review = true
+  prevent_self_review = false
   reviewers {
     users = [data.github_user.current.id]
   }
