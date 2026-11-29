@@ -2,7 +2,7 @@ terraform {
     required_providers {
         gh = {
             source  = "integrations/github"
-            version = "6.0.0"
+            version = "~> 6.11.0"
         }
     }
 }
