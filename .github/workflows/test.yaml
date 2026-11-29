@@ -1,0 +1,12 @@
+name: release-demo
+on: workflow_dispatch
+jobs:
+  check-secret:
+    runs-on: ubuntu-latest
+    environment: release
+    steps:
+      - name: Check the secret arrived, without printing it
+        env:
+          DEMO: ${{ secrets.RELEASE_SECRET }}
+        run: |
+          if [ -n "$DEMO" ]; then echo "Secret is set (${#DEMO} characters)"; else echo "Secret is missing"; exit 1; fi
